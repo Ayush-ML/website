@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>klini case study | Ayush Manoj</title>
+<meta name="description" content="Case study: klini, a clinical reasoning agent for the terminal, built with Python, LangGraph, Ollama and ChromaDB.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../index.html">Ayush Manoj</a>
+  <nav aria-label="Site"><ol id="stations"><li><a href="../index.html#work"><b>All work</b></a></li><li><a href="../index.html#contact"><b>Contact</b></a></li></ol></nav>
+</header>
+<main class="page">
+  <p class="crumb"><a href="../index.html">Ayush Manoj</a> / Work / klini</p>
+  <h1>klini</h1>
+  <p class="lead">A clinical reasoning agent that runs in the terminal. It works through a case in four visible steps, and a gatekeeper reviews each step before the next one starts.</p>
+  <dl class="facts">
+    <div><dt>Status</dt><dd>Open source, MIT licence</dd></div>
+    <div><dt>Role</dt><dd>Design and build</dd></div>
+    <div><dt>Stack</dt><dd>Python, LangGraph, Ollama, ChromaDB</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/Ayush-ML/klini">github.com/Ayush-ML/klini</a></dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>A language model can give a confident answer without showing how it got there. In a clinical setting a bare answer is not enough. A reader needs to see the reasoning, the evidence behind it, and where the system was unsure.</p>
+
+  <h2>The approach</h2>
+  <p>klini splits one large question into a short pipeline, so each stage can be inspected on its own.</p>
+  <ol class="steps">
+    <li><b>Analysis.</b> Reads the case and frames the question.</li>
+    <li><b>Data scoring.</b> Rates how complete and reliable the information is.</li>
+    <li><b>Evidence verification.</b> Checks each claim against supporting evidence.</li>
+    <li><b>Final report.</b> Writes up the result together with the steps behind it.</li>
+  </ol>
+  <p>The gatekeeper reviews the output of every step and can stop the pipeline instead of letting a weak result carry forward. Local memory, stored in ChromaDB, lets the agent learn from earlier sessions.</p>
+
+  <h2>Design decisions</h2>
+  <ul>
+    <li><b>Terminal first.</b> It runs as a command-line tool, so it is quick to try and easy to script.</li>
+    <li><b>Local by default.</b> It works with models served through Ollama, and memory stays on the user's machine.</li>
+    <li><b>Visible reasoning.</b> Each stage produces its own output, so a person can see where a conclusion came from.</li>
+    <li><b>Stated limits.</b> It is a research and learning tool, not medical advice, and the documentation tells users to avoid real patient identifiers.</li>
+  </ul>
+  <p class="note">What I would do differently: add automated tests and continuous integration earlier, so changes to the pipeline are checked on every commit.</p>
+
+  <h2>Next steps</h2>
+  <ul>
+    <li>Add automated tests and a CI check.</li>
+    <li>Record a short terminal demo of a full session.</li>
+    <li>Move API keys out of the configuration file and into environment variables.</li>
+  </ul>
+</main>
+<footer class="foot">Ayush Manoj</footer>
+</body>
+</html>
